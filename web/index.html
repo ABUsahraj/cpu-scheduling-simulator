@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU Scheduling Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <h1>CPU Scheduling Simulator</h1>
+  <p>Who gets the processor next? Set up a few processes, choose a policy and play it out one time unit at a time.</p>
+</header>
+
+<div class="layout">
+  <aside class="setup" aria-label="Simulation setup">
+    <section aria-labelledby="setup-h">
+      <div class="head">
+        <h2 id="setup-h">Processes</h2>
+        <label class="field">Workload <select id="preset"></select></label>
+      </div>
+      <p class="note" id="preset-note"></p>
+      <table class="procs">
+        <thead><tr><th scope="col">ID</th><th scope="col">Arrival</th><th scope="col">Burst</th><th scope="col">Priority</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+        <tbody id="proc-rows"></tbody>
+      </table>
+      <p class="note small">Priority 1 is the highest.</p>
+      <div class="row-actions">
+        <button type="button" id="add">Add process</button>
+        <button type="button" id="random">Random set</button>
+      </div>
+      <p class="error" id="error" role="alert"></p>
+    </section>
+
+    <section aria-labelledby="policy-h">
+      <div class="head">
+        <h2 id="policy-h">Policy</h2>
+        <label class="field" id="q-wrap">Quantum <input type="number" id="quantum" min="1" max="99" value="2"></label>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Scheduling policy" id="tabs"></div>
+      <p class="note" id="policy-note"></p>
+    </section>
+  </aside>
+
+  <main class="stage" aria-labelledby="run-h">
+    <div class="head">
+      <h2 id="run-h">Run</h2>
+      <div class="controls">
+        <button type="button" id="reset" aria-label="Back to time 0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v12H3zM13 2v12L6 8z"/></svg></button>
+        <button type="button" id="step">Step</button>
+        <button type="button" id="play" class="primary">Play</button>
+        <button type="button" id="end">End</button>
+        <label class="field">Speed <input type="range" id="speed" min="1" max="10" value="4"></label>
+      </div>
+    </div>
+
+    <div class="machine">
+      <div class="lane">
+        <h3>Ready queue</h3>
+        <div class="chips" id="ready" aria-live="polite"></div>
+      </div>
+      <div class="chip-package">
+        <div class="cpu" id="cpu">
+          <span class="cpu-proc" id="cpu-proc">idle</span>
+          <span class="clock">t = <b id="clock">0</b></span>
+        </div>
+      </div>
+      <div class="lane">
+        <h3>Finished</h3>
+        <div class="chips" id="done"></div>
+      </div>
+    </div>
+    <p class="note">Not arrived yet: <span id="future">none</span></p>
+
+    <h3 class="gantt-title">Gantt chart</h3>
+    <div class="gantt-wrap"><div class="gantt" id="gantt"></div></div>
+
+    <div class="summary" id="summary"></div>
+    <div class="table-wrap"><table class="results" id="results"></table></div>
+  </main>
+</div>
+
+<section class="compare" aria-labelledby="cmp-h">
+  <h2 id="cmp-h">The same processes under every policy</h2>
+  <p class="verdict" id="verdict"></p>
+  <div class="table-wrap"><table class="results" id="compare"></table></div>
+  <div class="bars" id="bars"></div>
+</section>
+
+<section class="rules" aria-labelledby="about-h">
+  <h2 id="about-h">Rules the simulator follows</h2>
+  <dl>
+    <dt>Ties</dt><dd>The process that arrived first wins. If they arrived together, the one entered first (lower ID) wins.</dd>
+    <dt>Round Robin</dt><dd>A process that arrives during a time slice joins the queue before the process that was just preempted.</dd>
+    <dt>Priority</dt><dd>Non-preemptive, and a smaller number means a higher priority. A low-priority job can wait a long time while higher ones keep arriving.</dd>
+    <dt>SRTF</dt><dd>The preemptive version of SJF, added as an extension.</dd>
+    <dt>Measures</dt><dd>Waiting = turnaround − burst. Turnaround = completion − arrival. Response = first time on the CPU − arrival. Throughput and CPU utilization are counted from t = 0 to the last completion.</dd>
+  </dl>
+</section>
+
+<footer>Operating Systems course project. The same algorithms as the C++ console program in this repository; <code>test.mjs</code> checks that both give the same results.</footer>
+
+<script src="scheduler.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
