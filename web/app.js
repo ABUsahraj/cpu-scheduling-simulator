@@ -121,7 +121,7 @@
 
   function drawGantt(r) {
     const total = end();
-    const unit = Math.max(26, Math.min(60, 900 / total));
+    const unit = Math.max(26, Math.min(60, ($("gantt").parentElement.clientWidth - 20) / total));
     let html = "";
     for (const g of r.gantt) {
       const w = (g.end - g.start) * unit;
@@ -172,13 +172,17 @@
         `<div class="bar-row"><span>${POLICIES[k].short}</span><div class="bar${Math.abs(f(r) - best[i]) < 1e-9 ? " best" : ""}" style="width:${Math.max(2, (f(r) / max) * 100)}%"></div><span>${fmt(f(r))}</span></div>`).join("")}</div>`;
     }).join("");
 
-    const winners = (i) => runs.filter(({ r }) => Math.abs(cols[i][1](r) - best[i]) < 1e-9).map(({ k }) => POLICIES[k].short).join(" and ");
+    const winners = (i) => runs.filter(({ r }) => Math.abs(cols[i][1](r) - best[i]) < 1e-9).map(({ k }) => POLICIES[k].short);
+    const list = (a) => (a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`);
     const prio = runs.find(({ k }) => k === "PRIORITY").r;
     const worst = prio.rows.reduce((a, b) => (b.waiting > a.waiting ? b : a));
-    const [w, rsp] = [winners(0), winners(2)];
-    $("verdict").innerHTML = (w === rsp
-      ? `On this workload, <b>${w}</b> gives both the lowest average waiting time and the fastest first response. `
-      : `On this workload, <b>${w}</b> gives the lowest average waiting time and <b>${rsp}</b> the fastest first response. `) +
+    const [wa, ra] = [winners(0), winners(2)];
+    const [w, rsp] = [list(wa), list(ra)];
+    $("verdict").innerHTML = (wa.length === runs.length && ra.length === runs.length
+      ? "On this workload, every policy gives the same average waiting time and first response. "
+      : w === rsp
+      ? `On this workload, <b>${w}</b> ${wa.length > 1 ? "give" : "gives"} both the lowest average waiting time and the fastest first response. `
+      : `On this workload, <b>${w}</b> ${wa.length > 1 ? "give" : "gives"} the lowest average waiting time and <b>${rsp}</b> the fastest first response. `) +
       `Under Priority, <b>${worst.id}</b> waits longest (${worst.waiting} units)${worst.waiting > prio.avgWaiting * 1.5 ? ", the kind of delay that turns into starvation when high-priority work keeps coming" : ""}.`;
   }
 
