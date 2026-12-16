@@ -1,0 +1,94 @@
+CPU Scheduling Simulator
+Enter number of processes (1-20): 
+Process P1
+Arrival Time: Burst Time: Priority: 
+Process P2
+Arrival Time: Burst Time: Priority: 
+Process P3
+Arrival Time: Burst Time: Priority: 
+Process P4
+Arrival Time: Burst Time: Priority: 
+Process P5
+Arrival Time: Burst Time: Priority: 
+Process P6
+Arrival Time: Burst Time: Priority: 
+Enter Time Quantum: 
+========== FCFS ==========
+
+Gantt Chart:
+| P1 | P2 | P3 | P4 | P5 | P6 |
+0	2	4	6	8	10	12
+
+Process	Waiting	Turnaround	Response
+P1	0	2		0
+P2	2	4		2
+P3	2	4		2
+P4	2	4		2
+P5	2	4		2
+P6	2	4		2
+
+Average Waiting Time: 1.67
+Average Turnaround Time: 3.67
+Average Response Time: 1.67
+Throughput: 0.50
+CPU Utilization: 100.00%
+
+========== SJF ==========
+
+Gantt Chart:
+| P1 | P2 | P3 | P4 | P5 | P6 |
+0	2	4	6	8	10	12
+
+Process	Waiting	Turnaround	Response
+P1	0	2		0
+P2	2	4		2
+P3	2	4		2
+P4	2	4		2
+P5	2	4		2
+P6	2	4		2
+
+Average Waiting Time: 1.67
+Average Turnaround Time: 3.67
+Average Response Time: 1.67
+Throughput: 0.50
+CPU Utilization: 100.00%
+
+========== Priority ==========
+
+Gantt Chart:
+| P2 | P3 | P4 | P5 | P6 | P1 |
+0	2	4	6	8	10	12
+
+Process	Waiting	Turnaround	Response
+P1	10	12		10
+P2	0	2		0
+P3	0	2		0
+P4	0	2		0
+P5	0	2		0
+P6	0	2		0
+
+Average Waiting Time: 1.67
+Average Turnaround Time: 3.67
+Average Response Time: 1.67
+Throughput: 0.50
+CPU Utilization: 100.00%
+
+========== Round Robin ==========
+
+Gantt Chart:
+| P1 | P2 | P3 | P4 | P5 | P6 |
+0	2	4	6	8	10	12
+
+Process	Waiting	Turnaround	Response
+P1	0	2		0
+P2	2	4		2
+P3	2	4		2
+P4	2	4		2
+P5	2	4		2
+P6	2	4		2
+
+Average Waiting Time: 1.67
+Average Turnaround Time: 3.67
+Average Response Time: 1.67
+Throughput: 0.50
+CPU Utilization: 100.00%
