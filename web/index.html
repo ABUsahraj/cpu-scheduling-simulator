@@ -57,7 +57,20 @@
       </div>
     </div>
 
-    <div class="machine">
+    <div class="view-toggle" id="view-toggle" role="group" aria-label="View" hidden>
+      <button type="button" data-view="2d" aria-pressed="true">2D view</button>
+      <button type="button" data-view="3d" aria-pressed="false">3D board</button>
+    </div>
+
+    <!-- 3D board: the same run, shown as a process travelling disk -> memory -> CPU -> finished. -->
+    <figure class="board3d" id="board3d" hidden>
+      <div class="board-canvas"></div>
+      <div class="board-hud">t = <b id="board-clock">0</b> · CPU: <b id="board-cpu">idle</b></div>
+      <figcaption class="board-caption" id="board-caption" aria-live="polite"></figcaption>
+      <p class="note small">Drag to turn the board. A process is loaded from disk into memory once, when it arrives; after that the scheduler moves it between memory and the CPU.</p>
+    </figure>
+
+    <div class="machine view-2d">
       <div class="lane">
         <h3>Ready queue</h3>
         <div class="chips" id="ready" aria-live="polite"></div>
@@ -73,7 +86,7 @@
         <div class="chips" id="done"></div>
       </div>
     </div>
-    <p class="note">Not arrived yet: <span id="future">none</span></p>
+    <p class="note view-2d">Not arrived yet: <span id="future">none</span></p>
 
     <h3 class="gantt-title">Gantt chart</h3>
     <div class="gantt-wrap"><div class="gantt" id="gantt"></div></div>
@@ -105,5 +118,12 @@
 
 <script src="scheduler.js"></script>
 <script src="app.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="board3d.js"></script>
 </body>
 </html>

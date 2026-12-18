@@ -91,6 +91,10 @@
     const r = state.result;
     $("q-wrap").hidden = state.policy !== "RR";
     $("policy-note").textContent = POLICY_NOTES[state.policy];
+    // Hand the current state to the optional 3D view (board3d.js); it only listens, never changes the run.
+    window.simView = r && { s: snapshot(state.procs, r.gantt, state.t), procs: state.procs, total: end(),
+      playing: !!state.timer, interval: 1100 - $("speed").value * 100, color };
+    document.dispatchEvent(new CustomEvent("sim:draw", { detail: window.simView }));
     if (!r) {
       ["ready", "done", "gantt", "summary", "results"].forEach((id) => ($(id).innerHTML = ""));
       $("cpu-proc").textContent = "–";

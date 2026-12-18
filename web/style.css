@@ -124,6 +124,19 @@ th { color: var(--muted); font-weight: 500; font-size: .85rem; }
 .clock { color: #c8d0dc; font-variant-numeric: tabular-nums; font-size: .9rem; }
 .clock b { color: #fff; }
 
+/* 2D / 3D switch and the 3D board */
+.view-toggle { display: flex; width: fit-content; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; margin-top: 12px; }
+.view-toggle button { border: 0; border-radius: 0; border-right: 1px solid var(--rule); }
+.view-toggle button:last-child { border-right: 0; }
+.view-toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+@media (max-width: 640px) { .view-toggle { display: none !important; } }
+.board3d { margin: 12px 0 0; position: relative; }
+.board-canvas { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; cursor: grab; }
+.board-canvas canvas { display: block; }
+.board-hud { position: absolute; top: 10px; left: 12px; font-variant-numeric: tabular-nums; color: var(--muted); font-size: .9rem; pointer-events: none; }
+.board-hud b { color: var(--ink); }
+.board-caption { margin: 10px 0 0; padding: 10px 14px; background: var(--signal-soft); border-left: 3px solid var(--signal); border-radius: 0 4px 4px 0; min-height: 3.2em; max-width: 80ch; }
+
 /* Gantt */
 .gantt-title { margin-top: 24px; }
 .gantt-wrap { overflow-x: auto; padding: 0 10px 6px; }
